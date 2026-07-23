@@ -23,14 +23,24 @@ const codeSnippets = [
   "socket.emit('signal', 'online');",
   "await telegram.connect('@SlikRoadd');",
   "stars.map(point => point.glow());",
+  "document.body.dataset.mode = 'cosmic';",
+  "new Galaxy({ particles: 4096 });",
+  "Promise.all(stars).then(ignite);",
+  "const frequency = audio.analyse();",
+  "router.navigate('/telegram');",
+  "window.dispatchEvent(new Event('eclipse'));",
+  "background.sync({ speed: 2 });",
+  "console.log('ECLIPSE SLIK ONLINE');",
 ];
 
 let toastTimer;
+let codeSnippetIndex = codeLines.length;
 
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   codeLines.forEach((line) => {
     line.addEventListener("animationiteration", () => {
-      line.textContent = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+      line.textContent = codeSnippets[codeSnippetIndex % codeSnippets.length];
+      codeSnippetIndex += 1;
     });
   });
 
