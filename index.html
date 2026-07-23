@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#050a18" />
     <meta
       name="description"
-      content="Eclipse Silk — a cinematic profile selector."
+      content="Eclipse Slik — Telegram profile and channel."
     />
-    <title>Eclipse Silk</title>
+    <title>Eclipse Slik</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -34,70 +34,60 @@
         <span class="brand__mark">
           <span></span>
         </span>
-        <span>ECLIPSE SILK</span>
+        <span>ECLIPSE SLIK</span>
       </header>
 
       <section class="profile-card" aria-labelledby="welcome-title">
         <div class="profile-card__shine"></div>
-        <div class="eyebrow">WELCOME BACK</div>
+        <div class="eyebrow">TELEGRAM</div>
 
         <div class="avatar-wrap">
           <div class="avatar-ring"></div>
-          <div class="avatar" id="main-avatar" aria-hidden="true">E</div>
+          <div class="avatar" id="main-avatar" aria-hidden="true">S</div>
           <span class="online-dot" title="Online"></span>
         </div>
 
-        <h1 id="welcome-title">Eclipse</h1>
-        <p class="handle" id="profile-handle">@eclipse</p>
-        <p class="status" id="profile-status">Ready to enter the orbit</p>
+        <h1 id="welcome-title">Eclipse Slik</h1>
+        <p class="handle" id="profile-handle">@SlikRoadd</p>
+        <p class="status" id="profile-status">Telegram channel · @slikroadds</p>
 
         <button class="enter-button" id="enter-button" type="button">
-          <span>Enter space</span>
+          <span>Open Telegram</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 12h14M14 7l5 5-5 5" />
           </svg>
         </button>
       </section>
 
-      <section class="profile-picker" aria-label="Choose profile">
+      <section class="profile-picker" aria-label="Telegram links">
         <button
           class="profile-option is-active"
           type="button"
-          data-name="Eclipse"
-          data-handle="@eclipse"
-          data-status="Ready to enter the orbit"
-          data-avatar="E"
-          data-color="#4b7fff"
-          aria-pressed="true"
+          data-url="https://t.me/SlikRoadd"
         >
-          <span class="profile-option__avatar">E</span>
+          <span class="profile-option__avatar">TG</span>
           <span>
-            <strong>Eclipse</strong>
-            <small>Online</small>
+            <strong>Telegram</strong>
+            <small>@SlikRoadd</small>
           </span>
-          <span class="profile-option__check">✓</span>
+          <span class="profile-option__check">↗</span>
         </button>
 
         <button
           class="profile-option"
           type="button"
-          data-name="Nova"
-          data-handle="@nova"
-          data-status="Exploring a distant world"
-          data-avatar="N"
-          data-color="#8e63ff"
-          aria-pressed="false"
+          data-url="https://t.me/slikroadds"
         >
-          <span class="profile-option__avatar profile-option__avatar--nova">N</span>
+          <span class="profile-option__avatar profile-option__avatar--nova">CH</span>
           <span>
-            <strong>Nova</strong>
-            <small>Away</small>
+            <strong>Channel</strong>
+            <small>@slikroadds</small>
           </span>
-          <span class="profile-option__check">✓</span>
+          <span class="profile-option__check">↗</span>
         </button>
       </section>
 
-      <button class="manager-card" id="manager-button" type="button">
+      <button class="manager-card" id="channel-button" type="button">
         <span class="manager-card__icon">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="8" r="3.5" />
@@ -105,8 +95,8 @@
           </svg>
         </span>
         <span>
-          <strong>Eclipse — Profile Manager</strong>
-          <small>Switch or customize your identity</small>
+          <strong>Eclipse Slik — Telegram Channel</strong>
+          <small>Follow @slikroadds for updates</small>
         </span>
         <svg class="manager-card__arrow" viewBox="0 0 24 24" aria-hidden="true">
           <path d="m9 6 6 6-6 6" />
@@ -114,34 +104,18 @@
       </button>
 
       <footer>
-        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true">
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 10v4h3l4 3V7l-4 3H5Z" />
             <path class="sound-wave" d="M16 9c1.5 1.7 1.5 4.3 0 6M19 6c3.3 3.3 3.3 8.7 0 12" />
           </svg>
-          <span>Ambient sound</span>
+          <span>Play music</span>
         </button>
-        <span>v1.0 · Silk interface</span>
+        <span>v1.0 · Slik interface</span>
       </footer>
     </main>
 
-    <dialog class="manager-dialog" id="manager-dialog">
-      <form method="dialog">
-        <button class="dialog-close" aria-label="Close">×</button>
-        <div class="eyebrow">PROFILE MANAGER</div>
-        <h2>Shape your identity</h2>
-        <label>
-          Display name
-          <input id="name-input" maxlength="18" autocomplete="off" />
-        </label>
-        <label>
-          Status
-          <input id="status-input" maxlength="42" autocomplete="off" />
-        </label>
-        <button class="save-button" id="save-profile" value="default">Save changes</button>
-      </form>
-    </dialog>
-
+    <audio id="background-music" src="./media/background.m4a" preload="auto" autoplay loop></audio>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="./app.js"></script>
   </body>
