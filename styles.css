@@ -77,28 +77,35 @@ button {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  opacity: 0.14;
+  opacity: 0.2;
   color: #71a8ff;
-  font: 500 clamp(8px, 0.75vw, 12px)/1.4 "Space Grotesk", monospace;
-  letter-spacing: 0.04em;
-  text-shadow: 0 0 10px rgba(69, 137, 255, 0.42);
+  font: 500 clamp(11px, 1vw, 16px)/1.5 "Space Grotesk", monospace;
+  letter-spacing: 0.06em;
+  text-shadow:
+    0 0 9px rgba(69, 137, 255, 0.48),
+    0 14px 26px rgba(41, 104, 218, 0.28);
   mix-blend-mode: screen;
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 82%, transparent);
 }
 
 .code-drift span {
   position: absolute;
+  top: -18%;
+  display: block;
+  max-width: 28vw;
   white-space: nowrap;
-  animation: codeFloat 20s ease-in-out infinite alternate;
+  opacity: 0;
+  animation: codeFall 14s linear infinite;
 }
 
-.code-drift span:nth-child(1) { left: 6%; top: 17%; animation-delay: -3s; }
-.code-drift span:nth-child(2) { left: 71%; top: 25%; animation-delay: -14s; animation-duration: 25s; }
-.code-drift span:nth-child(3) { left: 13%; top: 66%; animation-delay: -8s; animation-duration: 28s; }
-.code-drift span:nth-child(4) { left: 79%; top: 74%; animation-delay: -18s; animation-duration: 23s; }
-.code-drift span:nth-child(5) { left: 42%; top: 10%; animation-delay: -11s; animation-duration: 30s; }
-.code-drift span:nth-child(6) { left: 55%; top: 87%; animation-delay: -5s; animation-duration: 26s; }
-.code-drift span:nth-child(7) { left: 3%; top: 42%; animation-delay: -20s; animation-duration: 29s; }
-.code-drift span:nth-child(8) { left: 82%; top: 48%; animation-delay: -9s; animation-duration: 24s; }
+.code-drift span:nth-child(1) { left: 3%; animation-delay: -2s; animation-duration: 13s; }
+.code-drift span:nth-child(2) { left: 22%; animation-delay: -9s; animation-duration: 17s; }
+.code-drift span:nth-child(3) { left: 43%; animation-delay: -5s; animation-duration: 15s; }
+.code-drift span:nth-child(4) { left: 68%; animation-delay: -12s; animation-duration: 18s; }
+.code-drift span:nth-child(5) { left: 84%; animation-delay: -7s; animation-duration: 14s; }
+.code-drift span:nth-child(6) { left: 12%; animation-delay: -14s; animation-duration: 19s; }
+.code-drift span:nth-child(7) { left: 56%; animation-delay: -16s; animation-duration: 20s; }
+.code-drift span:nth-child(8) { left: 76%; animation-delay: -3s; animation-duration: 16s; }
 
 .planet {
   position: absolute;
@@ -678,19 +685,24 @@ footer {
   transform: translate(-50%, 0);
 }
 
-@keyframes codeFloat {
+@keyframes codeFall {
   0% {
-    opacity: 0.35;
-    transform: translate3d(-12px, 10px, 0);
+    opacity: 0;
+    transform: translate3d(-10px, -10vh, 0);
   }
 
-  50% {
-    opacity: 0.95;
+  12% {
+    opacity: 0.82;
   }
 
+  78% {
+    opacity: 0.68;
+  }
+
+  92%,
   100% {
-    opacity: 0.5;
-    transform: translate3d(34px, -24px, 0);
+    opacity: 0;
+    transform: translate3d(24px, 125vh, 0);
   }
 }
 

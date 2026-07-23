@@ -5,10 +5,35 @@ const soundToggle = document.querySelector("#sound-toggle");
 const music = document.querySelector("#background-music");
 const toast = document.querySelector("#toast");
 const tiltCards = [...document.querySelectorAll(".profile-card, .profile-picker, .manager-card")];
+const codeLines = [...document.querySelectorAll(".code-drift span")];
+const codeSnippets = [
+  "const orbit = await connect();",
+  "if (signal) render(stars);",
+  "function eclipse() { return light; }",
+  "npm run universe",
+  '{ status: "online" }',
+  "for (const star of sky) glow(star);",
+  '<Slik mode="orbit" />',
+  'channel.open("@slikroadds");',
+  "requestAnimationFrame(drawSpace);",
+  "export default EclipseSlik;",
+  "while (online) keepGlowing();",
+  "git push origin universe",
+  "const gravity = new Vector(0, 1);",
+  "socket.emit('signal', 'online');",
+  "await telegram.connect('@SlikRoadd');",
+  "stars.map(point => point.glow());",
+];
 
 let toastTimer;
 
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  codeLines.forEach((line) => {
+    line.addEventListener("animationiteration", () => {
+      line.textContent = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+    });
+  });
+
   tiltCards.forEach((card) => {
     let frame;
 
