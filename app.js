@@ -4,8 +4,44 @@ const channelButton = document.querySelector("#channel-button");
 const soundToggle = document.querySelector("#sound-toggle");
 const music = document.querySelector("#background-music");
 const toast = document.querySelector("#toast");
+const tiltCards = [...document.querySelectorAll(".profile-card, .profile-picker, .manager-card")];
 
 let toastTimer;
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  tiltCards.forEach((card) => {
+    let frame;
+
+    const resetTilt = () => {
+      cancelAnimationFrame(frame);
+      card.classList.remove("is-tilting");
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+      card.style.setProperty("--tilt-shift-x", "0px");
+      card.style.setProperty("--tilt-shift-y", "0px");
+    };
+
+    card.addEventListener("pointermove", (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      const strength = event.pointerType === "touch" ? 5 : 8;
+
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        card.classList.add("is-tilting");
+        card.style.setProperty("--tilt-x", `${-y * strength}deg`);
+        card.style.setProperty("--tilt-y", `${x * strength}deg`);
+        card.style.setProperty("--tilt-shift-x", `${x * 5}px`);
+        card.style.setProperty("--tilt-shift-y", `${y * 4}px`);
+      });
+    });
+
+    card.addEventListener("pointerleave", resetTilt);
+    card.addEventListener("pointerup", resetTilt);
+    card.addEventListener("pointercancel", resetTilt);
+  });
+}
 
 function showToast(message) {
   toast.textContent = message;
