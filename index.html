@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050a18" />
+    <meta
+      name="description"
+      content="Eclipse Silk — a cinematic profile selector."
+    />
+    <title>Eclipse Silk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <div class="stars stars--far"></div>
+      <div class="stars stars--near"></div>
+      <div class="planet">
+        <div class="planet__glow"></div>
+        <div class="planet__body"></div>
+        <div class="planet__rings"></div>
+      </div>
+      <div class="horizon"></div>
+    </div>
+
+    <main class="shell">
+      <header class="brand">
+        <span class="brand__mark">
+          <span></span>
+        </span>
+        <span>ECLIPSE SILK</span>
+      </header>
+
+      <section class="profile-card" aria-labelledby="welcome-title">
+        <div class="profile-card__shine"></div>
+        <div class="eyebrow">WELCOME BACK</div>
+
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div>
+          <div class="avatar" id="main-avatar" aria-hidden="true">E</div>
+          <span class="online-dot" title="Online"></span>
+        </div>
+
+        <h1 id="welcome-title">Eclipse</h1>
+        <p class="handle" id="profile-handle">@eclipse</p>
+        <p class="status" id="profile-status">Ready to enter the orbit</p>
+
+        <button class="enter-button" id="enter-button" type="button">
+          <span>Enter space</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M14 7l5 5-5 5" />
+          </svg>
+        </button>
+      </section>
+
+      <section class="profile-picker" aria-label="Choose profile">
+        <button
+          class="profile-option is-active"
+          type="button"
+          data-name="Eclipse"
+          data-handle="@eclipse"
+          data-status="Ready to enter the orbit"
+          data-avatar="E"
+          data-color="#4b7fff"
+          aria-pressed="true"
+        >
+          <span class="profile-option__avatar">E</span>
+          <span>
+            <strong>Eclipse</strong>
+            <small>Online</small>
+          </span>
+          <span class="profile-option__check">✓</span>
+        </button>
+
+        <button
+          class="profile-option"
+          type="button"
+          data-name="Nova"
+          data-handle="@nova"
+          data-status="Exploring a distant world"
+          data-avatar="N"
+          data-color="#8e63ff"
+          aria-pressed="false"
+        >
+          <span class="profile-option__avatar profile-option__avatar--nova">N</span>
+          <span>
+            <strong>Nova</strong>
+            <small>Away</small>
+          </span>
+          <span class="profile-option__check">✓</span>
+        </button>
+      </section>
+
+      <button class="manager-card" id="manager-button" type="button">
+        <span class="manager-card__icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M5.5 19c.7-3.3 3-5 6.5-5s5.8 1.7 6.5 5" />
+          </svg>
+        </span>
+        <span>
+          <strong>Eclipse — Profile Manager</strong>
+          <small>Switch or customize your identity</small>
+        </span>
+        <svg class="manager-card__arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+      </button>
+
+      <footer>
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 10v4h3l4 3V7l-4 3H5Z" />
+            <path class="sound-wave" d="M16 9c1.5 1.7 1.5 4.3 0 6M19 6c3.3 3.3 3.3 8.7 0 12" />
+          </svg>
+          <span>Ambient sound</span>
+        </button>
+        <span>v1.0 · Silk interface</span>
+      </footer>
+    </main>
+
+    <dialog class="manager-dialog" id="manager-dialog">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close">×</button>
+        <div class="eyebrow">PROFILE MANAGER</div>
+        <h2>Shape your identity</h2>
+        <label>
+          Display name
+          <input id="name-input" maxlength="18" autocomplete="off" />
+        </label>
+        <label>
+          Status
+          <input id="status-input" maxlength="42" autocomplete="off" />
+        </label>
+        <button class="save-button" id="save-profile" value="default">Save changes</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
